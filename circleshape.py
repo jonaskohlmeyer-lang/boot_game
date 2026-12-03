@@ -1,3 +1,5 @@
+from asyncio.transports import ReadTransport
+
 from constants import LINE_WIDTH
 import pygame
 
@@ -24,3 +26,7 @@ class CircleShape(pygame.sprite.Sprite):
     def update(self, dt: float) -> None:
         # must override
         pass
+
+    def collides_with(self, other: "CircleShape") -> bool:
+        distance = self.position.distance_to(other.position)
+        return distance <= self.radius + other.radius
